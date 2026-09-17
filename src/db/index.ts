@@ -30,6 +30,7 @@ import { placesBanned } from "@/db/places-banned";
 import { messages, messagesRelations } from "@/db/messages";
 import { templates } from "@/db/templates";
 import { settings } from "@/db/settings";
+import { flows, flowsRelations, nodes, nodesRelations, node_options, nodeOptionsRelations } from "@/db/flows";
 import {
   plans,
   tenants,
@@ -88,6 +89,13 @@ export {
   messagesRelations,
   templates,
   settings,
+  // Call Center
+  flows,
+  flowsRelations,
+  nodes,
+  nodesRelations,
+  node_options,
+  nodeOptionsRelations,
   // SaaS
   plans,
   tenants,

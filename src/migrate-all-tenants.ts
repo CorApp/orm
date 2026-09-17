@@ -34,6 +34,31 @@ const TENANT_PRODUCTS_COLUMNS = [
   `ALTER TABLE orders ADD COLUMN order_number TEXT`,
 ];
 
+// Tablas nuevas a crear en cada base de tenant
+const TENANT_NEW_TABLES = [
+  `CREATE TABLE IF NOT EXISTS flows (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS nodes (
+    id TEXT PRIMARY KEY,
+    flow_id TEXT NOT NULL REFERENCES flows(id),
+    type TEXT NOT NULL,
+    message TEXT NOT NULL,
+    position INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS node_options (
+    id TEXT PRIMARY KEY,
+    node_id TEXT NOT NULL REFERENCES nodes(id),
+    label TEXT NOT NULL,
+    next_node_id TEXT,
+    position INTEGER NOT NULL DEFAULT 0
+  )`,
+];
+
 async function migrateAllTenants() {
   console.log("🔍 Buscando tenants en corapp-saas...");
 
@@ -70,6 +95,16 @@ async function migrateAllTenants() {
             throw e;
           }
           console.log(`   ⏭️  ya existía: ${sql.split("COLUMN ")[1]}`);
+        }
+      }
+
+      for (const sql of TENANT_NEW_TABLES) {
+        try {
+          await tenantDb.execute(sql);
+          const tableName = sql.match(/CREATE TABLE IF NOT EXISTS (\w+)/)?.[1] ?? "tabla";
+          console.log(`   ✅ tabla: ${tableName}`);
+        } catch (e: any) {
+          console.log(`   ⚠️  tabla: ${e.message}`);
         }
       }
 
