@@ -57,6 +57,15 @@ const TENANT_NEW_TABLES = [
     next_node_id TEXT,
     position INTEGER NOT NULL DEFAULT 0
   )`,
+  // Flujo de upsell post-pedido: el dueño configura sugerencias por categoría
+  `CREATE TABLE IF NOT EXISTS upsell_flows (
+    id TEXT PRIMARY KEY,
+    category_name TEXT NOT NULL,
+    message TEXT NOT NULL,
+    position INTEGER NOT NULL DEFAULT 0,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at INTEGER NOT NULL
+  )`,
 ];
 
 async function migrateAllTenants() {
