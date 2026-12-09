@@ -48,6 +48,7 @@ export const tenants = sqliteTable(
     whatsapp_number: text(),
     whatsapp_phone_id: text(),
     whatsapp_token: text(),
+    waba_id: text(),
     // Base de datos Turso del cliente
     db_url: text(),
     db_token: text(),
