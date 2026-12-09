@@ -34,3 +34,4 @@ export function dbTenantInit(dbUrl: string, dbToken: string) {
 }
 
 export { schemas, orm };
+export { TENANT_SCHEMA_SQL } from "@/db/tenant-schema-sql";

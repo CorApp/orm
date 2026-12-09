@@ -1,7 +1,7 @@
 {
   "name": "@corapp/orm",
   "description": "ORM for the database in TursoTech Drizzle",
-  "version": "2.3.9",
+  "version": "2.3.10",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -27,7 +27,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "migrate:saas": "bun migrate-saas.ts"
+    "migrate:saas": "bun migrate-saas.ts",
+    "db:tenant": "drizzle-kit generate --config=drizzle.tenant.config.ts && bun bundle-tenant-sql.ts"
   },
   "devDependencies": {
     "drizzle-kit": "^0.31.10",

@@ -30,6 +30,7 @@ import { placesBanned } from "@/db/places-banned";
 import { messages, messagesRelations } from "@/db/messages";
 import { templates } from "@/db/templates";
 import { settings } from "@/db/settings";
+import { categories_tenant, tenant_products, upsell_flows } from "@/db/tenant-vendelo";
 import { flows, flowsRelations, nodes, nodesRelations, node_options, nodeOptionsRelations } from "@/db/flows";
 import {
   plans,
